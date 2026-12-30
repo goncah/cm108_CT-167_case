@@ -8,7 +8,7 @@ Nothing has been released. The first release follows once the print, the fit and
 
 ### Added
 
-- Parametric OpenSCAD model: tray and lid for the CM108 Radio Widget V1.1 and the Yaesu CT-167 cable.
+- Parametric OpenSCAD model: tray and lid for the CM108 Radio Widget V1.1 and the Yaesu CT-167 cable, with the callsign CT7BUW engraved on the lid.
 - STL files and a one-plate Bambu Studio project for the A1 in PETG, with a 5 mm brim.
 - Pinout for the Yaesu FTM-150, with a resistor in each signal wire and a resettable fuse in the ground wire.
 - Illustrated assembly guide (PDF) with a measuring table and a test record.

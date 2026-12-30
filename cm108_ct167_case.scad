@@ -11,9 +11,9 @@
 
 /* [What to show] */
 PART = "assembly"; // [assembly, exploded, tray, lid, check]
-// Engraved on the lid
-LABEL = "CM108";
-SUBLABEL = "CT-167";
+// Engraved on the lid: callsign, and what is inside
+CALLSIGN = "CT7BUW";
+LABEL = "CM108 / CT-167";
 // Wire colours engraved in the tray, next to each pad
 PIN_LABELS = true;
 // Collision check to run with PART = "check" (see the README)
@@ -202,8 +202,8 @@ module lid() {
     cable_ribs(RIBS_LID, 1);
 }
 module labels() translate([0, 0, H - 0.44]) linear_extrude(1) {
-    translate([(X1 + X0)/2 - 5, 2.6]) text(LABEL, size=8.4, font=FONT, halign="center", valign="center", spacing=1.06);
-    translate([(X1 + X0)/2 - 5, -6]) text(SUBLABEL, size=4.6, font=FONT, halign="center", valign="center", spacing=1.12);
+    translate([(X1 + X0)/2 - 5, 2.6]) text(CALLSIGN, size=8.4, font=FONT, halign="center", valign="center", spacing=1.06);
+    translate([(X1 + X0)/2 - 5, -6]) text(LABEL, size=4.2, font=FONT, halign="center", valign="center", spacing=1.12);
 }
 
 // -------------------------------------------- things that go into the case

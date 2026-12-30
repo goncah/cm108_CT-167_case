@@ -5,7 +5,7 @@
   Micro USB on one side, the radio on the other: sound and PTT for packet, APRS, AllStarLink and more.
 </p>
 
-<p align="center"><img src="docs/images/hero.png" width="640" alt="Small grey case with an orange lid engraved CM108 CT-167, a micro USB socket at one end and a black cable at the other"></p>
+<p align="center"><img src="docs/images/hero.png" width="640" alt="Small grey case with an orange lid engraved CT7BUW and CM108 / CT-167, a micro USB socket at one end and a black cable at the other"></p>
 
 <p align="center">
   <a href="guide/cm108_ct167_assembly_guide.pdf"><b>Illustrated assembly guide (PDF)</b></a> ·
@@ -25,7 +25,7 @@
 - **The USB socket is supported.** Two posts behind the board take the push of the plug, and the front wall takes the pull.
 - **Protection inside:** a resistor in each signal wire and a resettable fuse in the ground wire.
 - **The wiring is engraved in the tray,** next to each pad.
-- **Two printed parts, one plate, no supports:** 1 h 13 min and 17 g of PETG.
+- **Two printed parts, one plate, no supports:** 1 h 14 min and 17 g of PETG.
 - **Opens again** with two M3 screws.
 
 | | |
@@ -133,7 +133,8 @@ Open [`cm108_ct167_case.scad`](cm108_ct167_case.scad) in OpenSCAD. These are the
 
 | Parameter | Default | What it does |
 |---|---|---|
-| `LABEL`, `SUBLABEL` | `"CM108"`, `"CT-167"` | Text on the lid, such as your callsign |
+| `CALLSIGN` | `"CT7BUW"` | Large text on the lid: put your own callsign here |
+| `LABEL` | `"CM108 / CT-167"` | Small text below it |
 | `PCB_W`, `PCB_L` | `20.9`, `40.5` | Size of the board |
 | `PCB_CLR` | `0.25` | Gap on each long side and at the cable end |
 | `CABLE_D` | `3.7` | Thickness of the cable |
@@ -149,11 +150,11 @@ You need [OpenSCAD](https://openscad.org) (tested with 2021.01) and the Liberati
 
 ```bash
 # Export one part
-openscad -D 'PART="lid"' -D 'LABEL="N0CALL"' -o lid.stl cm108_ct167_case.scad
+openscad -D 'PART="lid"' -D 'CALLSIGN="N0CALL"' -o lid.stl cm108_ct167_case.scad
 
 # Rebuild the STLs and the Bambu Studio project (needs Bambu Studio and Python 3)
 print/build.sh
-print/build.sh -D 'LABEL="N0CALL"'     # with your own parameters
+print/build.sh -D 'CALLSIGN="N0CALL"'     # with your own parameters
 
 # Test the model for collisions, and slice the project as a test
 print/check.sh
@@ -203,6 +204,7 @@ Measurements, photos and [build reports](../../issues/new?template=build_report.
 
 - Board: [CM108 Radio Widget](https://github.com/tomwardill/cm108radiowidget) by Tom Wardill, 2E0JJI (MIT licence), based on the [mini USB radio interface](https://github.com/robinolejnik/mini-usb-radio-interface) by Robin Olejnik. Its KiCad files gave the positions of the parts and pads.
 - Wire colours: Yaesu FTM-150R/E Advance Manual (2411-A).
+- Design: Hugo Gonçalves, CT7BUW.
 - Model, STL files, pictures and documentation: [CC BY-SA 4.0](LICENSE).
 - Scripts: [MIT](LICENSE-CODE.md).
 

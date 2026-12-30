@@ -72,7 +72,7 @@ page('<h1>What you need</h1>',
      '<p><b>Tools:</b> soldering iron with a fine tip, thin solder, solder wick or pump, multimeter, side cutters, wire stripper, screwdriver, and a lighter or hot-air gun for the sleeves.</p>',
      '<h3>Printed parts</h3>',
      row(f'<div class="part">{fig("p_tray", 82, crop=(.05,.08,.95,.95))}<b>Tray</b></div>', f'<div class="part">{fig("p_lid", 82, crop=(.05,.08,.95,.95))}<b>Lid</b></div>'),
-     '<p>Both parts are on one plate: 1 h 13 min and 17 g of PETG, with a brim and without supports. The pictures use two colours to tell the parts apart.</p>',
+     '<p>Both parts are on one plate: 1 h 14 min and 17 g of PETG, with a brim and without supports. The pictures use two colours to tell the parts apart.</p>',
      box("Soldering safely.", "Work in a well-aired room, wear eye protection when you cut leads, and wash your hands afterwards. Keep the hot iron and the hot-air gun away from the printed parts.", "warn"))
 
 # ------------------------------------------------------------------ pinout

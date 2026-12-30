@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Export print/stl/*.stl, one OpenSCAD process per part.
-# Extra arguments go to OpenSCAD:  print/export_stl.sh -D 'LABEL="N0CALL"'
+# Extra arguments go to OpenSCAD:  print/export_stl.sh -D 'CALLSIGN="N0CALL"'
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 scad="$here/../cm108_ct167_case.scad"; stl="$here/stl"; mkdir -p "$stl"
