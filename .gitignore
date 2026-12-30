@@ -1,0 +1,14 @@
+# Temporary build folders
+print/.work.*/
+
+# Sliced output
+*.gcode
+*.gcode.3mf
+
+# Collision-check output
+/check*.stl
+*.tmp.stl
+
+__pycache__/
+.DS_Store
+*~
