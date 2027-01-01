@@ -3,7 +3,7 @@
 Run print/build.sh first: the pictures show the STL files.
 Needs openscad, Pillow and google-chrome.   usage: guide/build_guide.py [work dir]
 """
-import json, pathlib, subprocess, sys, tempfile
+import json, pathlib, re, subprocess, sys, tempfile
 from PIL import Image
 from render import V, project, render
 here = pathlib.Path(__file__).resolve().parent
@@ -13,6 +13,7 @@ tmp = None if len(sys.argv) > 1 else tempfile.TemporaryDirectory()
 work = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else tmp.name)
 work.mkdir(parents=True, exist_ok=True)
 render(work)
+CALLSIGN = re.search(r'^CALLSIGN\s*=\s*"([^"]*)"', (here.parent/"cm108_ct167_case.scad").read_text(), re.M)[1]      # the one engraved on the lid
 
 DOCS = {}                       # README pictures: name -> (width in mm, html, width in pixels)
 def fig(view, width, labels=(), cap="", crop=(0, 0, 1, 1), doc_as=None, doc_px=900):
@@ -47,12 +48,13 @@ Y = {"PTT": -7.5, "OUT": -3.75, "IN": 0, "SQL": 3.75, "GND": 7.5}
 
 # ------------------------------------------------------------------ cover
 page('<div class="cover"><p class="kick">Assembly guide</p><h1>CM108 case</h1>'
-     '<p class="sub">Connects a computer to a Yaesu FTM-150 with a CM108 Radio Widget and a CT-167 cable</p>',
+     '<p class="sub">Connects a computer to a Yaesu FTM-150 with a CM108 Radio Widget and a CT-167 cable</p>'
+     f'<p class="call">{CALLSIGN}</p>',
      fig("cover", 172, crop=(.02, .03, .98, .97), doc_as="hero", doc_px=1200),
      '<div class="toc"><div><b>Prepare</b><br>What you need<br>Pinout<br>1&ensp;Print and try the board</div>'
      '<div><b>Solder</b><br>2&ensp;Prepare the cable<br>3&ensp;Fit the resistors<br>4&ensp;Fit the fuse<br>5&ensp;Join the cable</div>'
      '<div><b>Finish</b><br>6&ensp;Measure<br>7&ensp;Close the case<br>8&ensp;Set up and transmit<br>Test record</div></div>'
-     + box("Not built yet.", "This design has been checked in software only. Nobody has printed, soldered or used it so far. "
+     + box("Built once.", "The first build works: sound in both directions and PTT. No measured values were recorded, and no fuse is visible in its photos. Fit the fuse in step 4. "
            "Take the measurements in step 6 before you connect a radio or a computer.", "warn") + '</div>')
 
 # ---------------------------------------------------------- what you need
@@ -210,9 +212,10 @@ a{color:#a34d0c} .svg svg{width:100%;display:block;margin-bottom:4mm} .src{font-
 code{font:9pt 'Liberation Mono',monospace;background:#eef1f4;padding:0 1mm;border-radius:1mm}
 .part{text-align:center}.part b{display:block;margin-top:1mm}
 .cover{text-align:center;padding-top:14mm}.cover h1{font-size:42pt;margin:0 0 4mm}.kick{font-size:13pt;color:#c85f10;font-weight:600;margin:0 0 2mm}.sub{font-size:13pt;max-width:135mm;margin:0 auto 8mm}
+.call{font-size:17pt;font-weight:700;letter-spacing:.6mm;color:#23384d;margin:0 0 6mm}
 .cover figure{margin:0 auto 9mm}.toc{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;text-align:left;font-size:10pt;line-height:1.75;margin:0 8mm 10mm}.cover .box{text-align:left}
 """
-body = "".join(f'<div class="page">{p}' + (f'<div class="foot"><span>CM108 and CT-167 case: assembly guide</span><span>{i}</span></div>' if i > 1 else "") + '</div>'
+body = "".join(f'<div class="page">{p}' + (f'<div class="foot"><span>CM108 and CT-167 case: assembly guide</span><span>{CALLSIGN}</span><span>{i}</span></div>' if i > 1 else "") + '</div>'
                for i, p in enumerate(pages, 1))
 html = work/"guide.html"
 html.write_text(f'<!doctype html><html lang="en"><meta charset="utf-8"><title>CM108 and CT-167 case: assembly guide</title><style>{CSS}</style>{body}'

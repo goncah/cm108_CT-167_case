@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for your interest in the case. Nobody has built it yet, so a report from a real build is the most useful contribution of all.
+Thanks for your interest in the case. It has been built once, so a report from another build is the most useful contribution of all.
 
 By taking part you agree to follow the [code of conduct](CODE_OF_CONDUCT.md).
 
@@ -19,24 +19,31 @@ By taking part you agree to follow the [code of conduct](CODE_OF_CONDUCT.md).
 | The wiring in `docs/pinout.py` | the script itself, then `guide/build_guide.py` | Diagram in `docs/images/`, PDF guide |
 | Anything the guide shows | `guide/build_guide.py` | PDF guide, pictures in `docs/images/` |
 
+- Then run `test/run.sh`, which needs only Docker or Podman. Every test must say `ok`.
 - Every check must say `ok`, and every part must have 0 open edges and 1 body.
 - Parts must print **without supports**.
 - The wiring also appears in the tables of `README.md` and `docs/ELECTRONICS.md`, and in the engraving of the tray (`PADS` in the model). Change them together.
 - Keep a protection part in every wire that you add, or explain in `docs/ELECTRONICS.md` why there is none.
 
-## Before the first release
+## Tested so far
 
-- [ ] Printed: both parts, without supports
-- [ ] Fit: board, USB plug, cable, lid, screws and nuts
-- [ ] Soldered: resistors, fuse and cable fit into the closed case
+- [x] Printed: both parts
+- [x] Fit: board, USB socket, cable, lid, screws and nuts
+- [x] Soldered: three resistors and the cable fit into the closed case
+- [x] Used: received sound, transmitted sound and PTT
+
+Still open, and very welcome in a build report:
+
+- [ ] The fuse in the closed case
 - [ ] Measured: all readings of step 6 in the guide
-- [ ] Used: receives, transmits and returns to receive on an FTM-150
+- [ ] Measured: the voltage left on the red wire with PTT on
+- [ ] Squelch on the green wire, and 9600 baud on the orange one
 
 ## Pull requests
 
 - Keep each pull request to one subject.
 - Say what you printed, measured or tested, and what you didn't.
-- Add a line under "Unreleased" in the [changelog](CHANGELOG.md).
+- Add a line under "Unreleased" at the top of the [changelog](CHANGELOG.md). Add that heading if it is not there.
 
 ## Licence
 

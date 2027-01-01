@@ -15,8 +15,8 @@
   <a href="docs/ELECTRONICS.md"><b>Electronics</b></a>
 </p>
 
-> [!IMPORTANT]
-> **Project status: designed, not built yet.** The parts pass the collision checks and slice without supports. Nobody has printed, soldered or used one so far. There will be no release before the print, the fit and the soldering have been tested.
+> [!NOTE]
+> **Project status: built and working.** The case has been printed, soldered and closed. Sound in both directions and PTT work: see the [photos](#the-first-build). No measured values were recorded, and [no fuse is visible in the ground wire](#the-first-build) of this build. Fit it in yours.
 
 ## Highlights
 
@@ -99,6 +99,20 @@ The [assembly guide](guide/cm108_ct167_assembly_guide.pdf) shows every step with
 
 <p align="center"><img src="docs/images/inside.png" width="700" alt="Everything in the tray, seen from above: board, resistors, fuse, and the cable tie inside the clamp"></p>
 
+## The first build
+
+Printed on a Bambu Lab A1 and assembled by CT7BUW. Received sound, transmitted sound and PTT all work. Green (SQL) is not connected.
+
+| | |
+|---|---|
+| <img src="docs/images/print/5-wires.png" alt="The board in a helping hand: yellow goes to J7, brown to J6 and red to J5, each through a resistor, and the thick black wire goes to J9"> | <img src="docs/images/print/6-board-in-tray.png" alt="The board in the tray: three resistors with sleeves, unused wires insulated one by one, and the cable tie against the clamp"> |
+| <img src="docs/images/print/7-closed-top.png" alt="The closed case from above, with CT7BUW and CM108 / CT-167 engraved and two countersunk screws"> | <img src="docs/images/print/9-usb.png" alt="The micro USB socket in its opening in the front wall"> |
+
+All nine photos are in [`docs/images/print`](docs/images/print).
+
+> [!WARNING]
+> **Don't copy the ground wire from these photos.** The thick black wire seems to go straight to the GND pad: no resettable fuse is visible. Fit the fuse as the [guide](guide/cm108_ct167_assembly_guide.pdf) shows: it [protects the cable, the board and the computer](docs/ELECTRONICS.md#protection).
+
 ## Using it
 
 1. **Computer:** plug in the USB cable. The board appears as a C-Media sound card (`0d8c:0139`). Turn the playback volume down to about 10 % before you connect the radio, and turn automatic gain off.
@@ -163,6 +177,24 @@ print/slice_check.sh
 # Rebuild the guide and the pictures (needs Python 3 with Pillow, and Google Chrome)
 guide/build_guide.py
 ```
+
+### Tests
+
+The tests need only [Docker](https://docs.docker.com/get-started/get-docker/) or [Podman](https://podman.io):
+
+```bash
+test/run.sh              # all tests
+test/run.sh stl docs     # only these
+```
+
+| Test | What it does |
+|---|---|
+| `model` | Runs the collision checks below, and checks that the STL files are closed bodies |
+| `stl` | Checks that the files in `print/stl` match `cm108_ct167_case.scad` |
+| `pinout` | Checks that the wiring is the same in the diagram, this page and the model |
+| `docs` | Looks for broken links in the documents |
+
+The first run builds the image, which takes a few minutes. The container has no network and can't change your files. It has no Bambu Studio, so run `print/slice_check.sh` as well to slice the project.
 
 > [!NOTE]
 > `print/build.sh` overwrites the `.3mf`, including any changes you saved in Bambu Studio. Keep a copy first.

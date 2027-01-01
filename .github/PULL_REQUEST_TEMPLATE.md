@@ -10,7 +10,7 @@
 
 Delete the lines that do not apply.
 
-- [ ] `print/check.sh` says `ok` for every check
+- [ ] `test/run.sh` says `ok` for every test
 - [ ] Changed parts print without supports, and the files in `print/` are updated
 - [ ] The pinout is the same in the README, the electronics page, the guide and the model
 - [ ] The README, the guide and the pictures are still correct

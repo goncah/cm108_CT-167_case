@@ -1,6 +1,6 @@
 # MIT License
 
-This licence covers the shell and Python files in `print/`, `guide/` and `docs/`. Everything else is covered by [CC BY-SA 4.0](LICENSE).
+This licence covers the shell and Python files in `print/`, `guide/`, `docs/` and `test/`. Everything else is covered by [CC BY-SA 4.0](LICENSE).
 
 Copyright (c) 2026 Hugo Gonçalves
 
